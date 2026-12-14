@@ -20,3 +20,17 @@ export function setInitiative(c: Combatant, initiative: number): Combatant {
   const next = Math.max(0, Math.min(safe, MAX_INITIATIVE))
   return next === c.initiative ? c : { ...c, initiative: next }
 }
+
+export function createCombatant(
+  overrides: Partial<Omit<Combatant, "id">> = {}
+): Combatant {
+  return {
+    id: crypto.randomUUID(),
+    name: "",
+    initiative: 0,
+    hp: 10,
+    maxHp: 10,
+    ac: 10,
+    ...overrides,
+  }
+}
