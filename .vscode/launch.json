@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch frontend (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "vite: dev",
+      // Chrome is installed as a Flatpak: use its exported launcher, a profile
+      // dir inside the sandbox's writable area, and a TCP debug port (the
+      // default pipe transport doesn't cross the Flatpak sandbox).
+      "runtimeExecutable": "/var/lib/flatpak/exports/bin/com.google.Chrome",
+      "userDataDir": "${env:HOME}/.var/app/com.google.Chrome/vscode-debug-profile",
+      "port": 9222
+    }
+  ]
+}

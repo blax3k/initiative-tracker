@@ -7,8 +7,9 @@ import {
   TableRow,
 } from "./components/ui/table"
 import { Row } from "./Row"
-import { type Combatant } from "./Combatant"
+import { createCombatant, type Combatant } from "./Combatant"
 import { CombatantActionType, combatantsReducer } from "./combatantsReducer"
+import { Button } from "./components/ui/button"
 
 export function App() {
   const initialCombatants: Combatant[] = [
@@ -39,8 +40,12 @@ export function App() {
     []
   )
 
+  const onAddButtonClick = useCallback(() => {
+    dispatch({ type: CombatantActionType.add, combatant: createCombatant() })
+  }, [])
+
   return (
-    <div className="flex min-h-svh p-6">
+    <div className="flex min-h-svh flex-col gap-4 p-6">
       <Table>
         <TableHeader>
           <TableRow>
@@ -62,6 +67,9 @@ export function App() {
           ))}
         </TableBody>
       </Table>
+      <Button className="w-[50px] text-center" onClick={onAddButtonClick}>
+        +
+      </Button>
     </div>
   )
 }
